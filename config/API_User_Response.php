@@ -76,7 +76,9 @@ class API_User_Response
     public  static $postCreationFailed="Post creation failed";
     public  static $postFetchSuccess="Posts fetched successfully";
     public  static $noPostsFound="No posts found";
-
+    public  static $postDeleted="Post deleted successfully";
+    public  static $postDeleteFailed="Post deletion failed";
+    
     public  static $commentCreated="Comment created successfully";
     public  static $commentCreationFailed="Comment creation failed";
     public  static $commentFetchSuccess="Comments fetched successfully";    
