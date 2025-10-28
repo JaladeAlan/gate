@@ -39,19 +39,31 @@ try {
             $api_status_code_class_call->respondUnauthorized($maindata, $text, $hint, $linktosolve, $errorcode);
         }
 
+       // Delete associated data
+        $api_users_table_class_call::removeCommentsByPost($post_id);
+        $api_users_table_class_call::removeLikesByPost($post_id);
+        $api_users_table_class_call::removeImagesByPost($post_id);
+
+        // Delete main post
         $deleted = $api_users_table_class_call::removePost($post_id);
 
         if ($deleted) {
-            $maindata = ["post_id" => $post_id];
+            $maindata = [
+                "post_id" => $post_id,
+                "deleted_items" => [
+                    "comments" => "removed",
+                    "likes" => "removed",
+                    "images" => "removed"
+                ]
+            ];
             $text = $api_response_class_call::$postDeleted;
             $api_status_code_class_call->respondOK($maindata, $text);
         } else {
             $text = $api_response_class_call::$postDeleteFailed;
-            $hint = ["Database or internal error while deleting"];
+            $hint = ["Database or internal error while deleting post"];
             $errorcode = $api_error_code_class_call::$internalServerError;
             $api_status_code_class_call->respondInternalServerError($maindata, $text, $hint, $linktosolve, $errorcode);
         }
-
     } else {
         $text = $api_response_class_call::$methodUsedNotAllowed;
         $hint = ["Use POST or DELETE to remove a post"];

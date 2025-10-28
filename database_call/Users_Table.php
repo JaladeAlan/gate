@@ -699,6 +699,30 @@ class Users_Table extends Config\DB_Connect
                 return $stmt->execute();
             }
 
+            public static function removeCommentsByPost($post_id)
+            {
+                $connect = static::getDB();
+                $stmt = $connect->prepare("DELETE FROM comments WHERE post_id = ?");
+                $stmt->bind_param("i", $post_id);
+                return $stmt->execute();
+            }
+
+            public static function removeLikesByPost($post_id)
+            {
+                $connect = static::getDB();
+                $stmt = $connect->prepare("DELETE FROM post_likes WHERE post_id = ?");
+                $stmt->bind_param("i", $post_id);
+                return $stmt->execute();
+            }
+
+            public static function removeImagesByPost($post_id)
+            {
+                $connect = static::getDB();
+                $stmt = $connect->prepare("DELETE FROM post_images WHERE post_id = ?");
+                $stmt->bind_param("i", $post_id);
+                return $stmt->execute();
+            }
+
             public static function getPostById($post_id = 0, $data = "*")
             {
                 $connect = static::getDB();
