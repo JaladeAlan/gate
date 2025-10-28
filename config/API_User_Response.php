@@ -91,7 +91,7 @@ class API_User_Response
     public  static $notLiked="You have not liked this post yet";
     public  static $postNotFound="Post not found";
     public  static $likeNotFound="No likes found for this post";            
-    public  static $commentNotFound="Comment not found";
+    public  static $commentNotFound="Comments not found";
     public  static $alreadyCommented="You have already commented on this post";
     public  static $commentRemoved="Comment removed successfully";
     public  static $commentRemovalFailed="Failed to remove comment";
